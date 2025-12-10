@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Security Alert: Bangladesh Bank Vulnerabilities | Sonicium Quantum Lab</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Critical vulnerabilities detected in Bangladesh Bank's system, verified by the world's first real quantum hardware security scan by Sonicium Quantum Lab. Immediate action required to prevent financial cyber attacks.">
+    <meta name="keywords" content="Bangladesh Bank, Cyber Security, Quantum Computing, SSRF, SQL Injection, Critical Vulnerability, Quantum Lab, Sonicium, Husain Billah">
+    <meta name="author" content="Husain Billah, Sonicium Quantum Lab">
+    <meta property="og:title" content="Quantum Security Alert: Bangladesh Bank Vulnerabilities">
+    <meta property="og:description" content="Critical quantum-verified vulnerabilities in Bangladesh Bank's systems requiring immediate action">
+    <meta property="og:type" content="website">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sonicium.ltd/bangladesh-bank-security-alert">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Quantum Security Alert: Bangladesh Bank Vulnerabilities",
+      "description": "Critical vulnerabilities verified on real quantum hardware in Bangladesh Bank's systems",
+      "datePublished": "2025-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Husain Billah",
+        "url": "https://hussainbillah.github.io/Portfolio-by-Hussain-Billah/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sonicium Quantum Lab",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sonicium.ltd/logo.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display for Headers, Poppins for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Font Definitions */
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            @apply bg-gray-50 text-gray-800;
+            scroll-behavior: smooth;
+        }
+        
+        /* Container */
+        .container {
+            @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+        }
+        
+        /* Vulnerability Card Hover Effects */
+        .vulnerability-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        .vulnerability-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Gradient Button Effect */
+        .cta-button {
+            background: linear-gradient(135deg, #4c51bf 0%, #6366f1 50%, #4c51bf 100%);
+            transition: all 0.4s ease;
+            background-size: 200% auto;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+        .cta-button:hover {
+            background-position: right center;
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Profile Image Animation */
+        .profile-img-container {
+            animation: float 6s ease-in-out infinite;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Section Spacing */
+        section {
+            @apply py-12 md:py-20;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #4c51bf, #6366f1);
+            border-radius: 5px;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        /* Quantum Animation */
+        .quantum-dots {
+            position: relative;
+        }
+        
+        .quantum-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6366f1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.2; transform: scale(0.8); }
+        }
+        
+        /* Responsive Typography */
+        h1 {
+            @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl;
+        }
+        
+        h2 {
+            @apply text-3xl sm:text-4xl lg:text-5xl;
+        }
+        
+        /* Security Badge */
+        .security-badge {
+            background: linear-gradient(135deg, #f56565, #ed8936);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        /* Portfolio Card */
+        .portfolio-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-poppins antialiased">
+
+    <!-- Navigation -->
+    <nav class="navbar shadow-lg sticky top-0 z-50 border-b border-gray-100">
+        <div class="container h-20 flex items-center justify-between">
+            <a href="#hero" class="text-2xl md:text-3xl font-playfair font-bold text-indigo-700 flex items-center">
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fas fa-atom text-white text-xl"></i>
+                </div>
+                Sonicium Quantum Lab
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#breakthrough" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300">Quantum Breakthrough</a>
+                <a href="#findings" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300">Critical Findings</a>
+                <a href="#profile" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300">About CEO</a>
+                <a href="#contact" class="bg-indigo-600 text-white py-2 px-6 rounded-full font-medium hover:bg-indigo-700 transition duration-300">Access Report</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden text-gray-700 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white py-6 px-4 shadow-lg border-t">
+            <div class="flex flex-col space-y-4">
+                <a href="#breakthrough" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300 py-2">Quantum Breakthrough</a>
+                <a href="#findings" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300 py-2">Critical Findings</a>
+                <a href="#profile" class="text-gray-700 font-medium hover:text-indigo-600 transition duration-300 py-2">About CEO</a>
+                <a href="#contact" class="bg-indigo-600 text-white py-3 px-6 rounded-full font-medium hover:bg-indigo-700 transition duration-300 text-center">Access Report</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white">
+        <!-- Quantum Dots Animation -->
+        <div class="quantum-dots absolute inset-0 overflow-hidden">
+            <div class="quantum-dot" style="top:10%; left:5%; animation-delay: 0s;"></div>
+            <div class="quantum-dot" style="top:20%; right:10%; animation-delay: 0.5s;"></div>
+            <div class="quantum-dot" style="bottom:30%; left:15%; animation-delay: 1s;"></div>
+            <div class="quantum-dot" style="top:40%; right:20%; animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="container relative py-20 md:py-32">
+            <div class="text-center max-w-5xl mx-auto">
+                <span class="security-badge bg-gradient-to-r from-red-500 to-orange-500 mb-6">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>URGENT SECURITY ALERT
+                </span>
+                
+                <h1 class="font-playfair font-bold mb-6 leading-tight">
+                    Quantum Security: Protecting Bangladesh Bank's Future
+                </h1>
+                
+                <p class="text-xl md:text-2xl font-light mb-10 max-w-4xl mx-auto opacity-90">
+                    <strong>WORLD EXCLUSIVE:</strong> Critical vulnerabilities verified on real quantum hardware. This establishes a new global standard for national financial security.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <a href="#contact" class="cta-button py-4 px-12 text-lg font-semibold">
+                        <i class="fas fa-shield-alt mr-3"></i>Secure Full Report Access
+                    </a>
+                    
+                    <a href="#findings" class="py-4 px-10 border-2 border-white/30 rounded-full text-lg font-medium hover:bg-white/10 transition duration-300">
+                        <i class="fas fa-search mr-3"></i>View Findings
+                    </a>
+                </div>
+                
+                <div class="mt-16 flex flex-wrap justify-center gap-8 text-sm md:text-base">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-400 text-xl mr-3"></i>
+                        <span>Quantum-Verified Threats</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-microchip text-blue-400 text-xl mr-3"></i>
+                        <span>IBM Quantum Hardware</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-globe-asia text-yellow-400 text-xl mr-3"></i>
+                        <span>National Security Impact</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Quantum Breakthrough Section -->
+    <section id="breakthrough" class="bg-white">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair font-bold text-indigo-900 mb-6">
+                    The Quantum Edge: A Global Cybersecurity Milestone
+                </h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    While global tech giants focus on theoretical quantum models, Sonicium Quantum Lab has achieved a practical breakthrough in cybersecurity.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">
+                            <i class="fas fa-quantum-computer text-indigo-600 mr-3"></i>
+                            Real-World Quantum Threat Verification
+                        </h3>
+                        <p class="text-lg mb-6 text-gray-700">
+                            We have successfully executed <strong>the world's first real-world cyber threat verification using actual quantum hardware</strong>. Utilizing the <strong>IBM Quantum Brisbane</strong> backend, we constructed and executed dedicated quantum circuits for each vulnerability identified.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg mb-8">
+                        <h4 class="text-xl font-bold mb-3 text-indigo-800">
+                            <i class="fas fa-certificate text-indigo-600 mr-2"></i>
+                            The Quantum Proof
+                        </h4>
+                        <p class="text-gray-700">
+                            Each finding is encoded using <strong>15 Qubits</strong>, leveraging <strong>Quantum Superposition</strong> and <strong>Entanglement</strong> to ensure absolute data integrity. The CVSS scores are encoded using <code>$R_x$ rotation gates</code>, providing mathematical proof beyond classical computation capabilities.
+                        </p>
+                    </div>
+                    
+                    <p class="text-gray-600">
+                        This achievement establishes a new global benchmark for bug bounty programs and provides Bangladesh Bank with unprecedented assurance regarding its infrastructure vulnerabilities.
+                    </p>
+                </div>
+                
+                <!-- Quantum Visualization -->
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl shadow-xl border border-indigo-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-atom text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800">IBM Quantum Brisbane</h3>
+                                <p class="text-gray-600">127-Qubit Quantum Processor</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-white p-4 rounded-lg text-center border border-gray-200">
+                                <div class="text-2xl font-bold text-indigo-700">15</div>
+                                <div class="text-sm text-gray-600">Qubits Used</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center border border-gray-200">
+                                <div class="text-2xl font-bold text-indigo-700">4</div>
+                                <div class="text-sm text-gray-600">Vulnerabilities</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center border border-gray-200">
+                                <div class="text-2xl font-bold text-indigo-700">100%</div>
+                                <div class="text-sm text-gray-600">Quantum Verified</div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative h-48 bg-gray-900 rounded-lg overflow-hidden">
+                            <!-- Quantum Circuit Visualization -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="relative">
+                                    <!-- Quantum circuit lines -->
+                                    <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-indigo-500 transform -translate-y-1/2"></div>
+                                    <!-- Qubits -->
+                                    <div class="flex space-x-8">
+                                        <div class="w-6 h-6 rounded-full bg-indigo-400 border-4 border-indigo-300"></div>
+                                        <div class="w-6 h-6 rounded-full bg-purple-400 border-4 border-purple-300"></div>
+                                        <div class="w-6 h-6 rounded-full bg-pink-400 border-4 border-pink-300"></div>
+                                        <div class="w-6 h-6 rounded-full bg-blue-400 border-4 border-blue-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-center mt-6 text-gray-500 text-sm">
+                            Quantum circuit simulation for vulnerability verification
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Critical Findings Section -->
+    <section id="findings" class="bg-gray-50">
+        <div class="container">
+            <div class="text-center mb-16">
+                <span class="security-badge bg-gradient-to-r from-red-600 to-pink-600 mb-4">
+                    <i class="fas fa-exclamation-circle mr-2"></i>URGENT WARNING
+                </span>
+                <h2 class="font-playfair font-bold text-red-800 mb-6">
+                    4 High-Risk Quantum-Verified Vulnerabilities
+                </h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    These weaknesses, confirmed via quantum-proof methods, pose an existential threat similar to the devastating $101 million heist of 2016. Immediate action is imperative.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Finding 1: SSRF -->
+                <div class="vulnerability-card bg-white p-8 rounded-xl shadow-lg border-t-4 border-red-500">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-server text-red-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-playfair font-bold mb-1 text-gray-800">Server-Side Request Forgery (SSRF)</h3>
+                            <p class="text-sm font-semibold text-red-600">
+                                <i class="fas fa-radiation-alt mr-1"></i>Severity: CRITICAL | CVSS Score: 10.0 (MAX)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-bolt text-red-500 mr-2"></i>Impact:
+                        </h4>
+                        <p class="text-gray-700">
+                            Allows attackers to make requests from Bangladesh Bank's web server to <strong>internal network resources</strong>. This grants access to internal services, cloud metadata endpoints (AWS/Azure), and enables potential Remote Code Execution (RCE), leading to <strong>full server takeover</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-shield-alt text-red-600 mr-2"></i>Mitigation:
+                        </h4>
+                        <p class="text-sm text-gray-700">
+                            Implement domain whitelisting, rigorous URL validation, block private IP ranges, and establish robust network segmentation.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Finding 2: SQL Injection -->
+                <div class="vulnerability-card bg-white p-8 rounded-xl shadow-lg border-t-4 border-red-500">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-red-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-playfair font-bold mb-1 text-gray-800">SQL Injection Vulnerability</h3>
+                            <p class="text-sm font-semibold text-red-600">
+                                <i class="fas fa-radiation-alt mr-1"></i>Severity: CRITICAL | CVSS Score: 9.8
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-bolt text-red-500 mr-2"></i>Impact:
+                        </h4>
+                        <p class="text-gray-700">
+                            Input validation bypass enables direct <strong>database manipulation</strong>. Attackers can extract, modify, or delete sensitive records including employee data, payment information, and confidential economic documents.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-shield-alt text-red-600 mr-2"></i>Mitigation:
+                        </h4>
+                        <p class="text-sm text-gray-700">
+                            Implement parameterized queries, prepared statements for all DB operations, input sanitization, and update Web Application Firewall (WAF) rules.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Finding 3: Outdated TLS -->
+                <div class="vulnerability-card bg-white p-8 rounded-xl shadow-lg border-t-4 border-yellow-500">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-lock text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-playfair font-bold mb-1 text-gray-800">Outdated TLS Configuration</h3>
+                            <p class="text-sm font-semibold text-yellow-600">
+                                <i class="fas fa-exclamation-triangle mr-1"></i>Severity: HIGH | CVSS Score: 9.8
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-bolt text-yellow-500 mr-2"></i>Impact:
+                        </h4>
+                        <p class="text-gray-700">
+                            Server supports deprecated TLS protocols (TLS 1.0/1.1), making it vulnerable to known downgrade attacks (BEAST, POODLE). This allows attackers to <strong>decrypt sensitive user and session traffic</strong>, compromising credentials.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-shield-alt text-yellow-600 mr-2"></i>Mitigation:
+                        </h4>
+                        <p class="text-sm text-gray-700">
+                            Configure server to support only TLS 1.2+ protocols. Immediately disable weak ciphers and update OpenSSL.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Finding 4: XSS -->
+                <div class="vulnerability-card bg-white p-8 rounded-xl shadow-lg border-t-4 border-yellow-500">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-playfair font-bold mb-1 text-gray-800">Cross-Site Scripting (XSS) Vulnerability</h3>
+                            <p class="text-sm font-semibold text-yellow-600">
+                                <i class="fas fa-exclamation-triangle mr-1"></i>Severity: HIGH | CVSS Score: 7.6
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-bolt text-yellow-500 mr-2"></i>Impact:
+                        </h4>
+                        <p class="text-gray-700">
+                            Allows arbitrary JavaScript execution in victim browsers. This leads to <strong>session hijacking, credential theft, and malware distribution</strong> through the compromised and trusted domain.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-100">
+                        <h4 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-shield-alt text-yellow-600 mr-2"></i>Mitigation:
+                        </h4>
+                        <p class="text-sm text-gray-700">
+                            Implement strong Content-Security-Policy (CSP) headers, sanitize all user inputs, and ensure proper output encoding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-gradient-to-r from-red-50 to-orange-50 p-8 rounded-2xl border border-red-100">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-clock text-red-600 mr-3"></i>
+                            Immediate Action Timeline
+                        </h3>
+                        <p class="text-gray-700 mb-6">
+                            Based on the severity of these quantum-verified vulnerabilities, we recommend the following action timeline to prevent potential exploitation.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-2xl font-bold text-red-600 mb-2">24-48 HOURS</div>
+                                <p class="text-sm text-gray-600">Critical patches for SSRF and SQLi</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-2xl font-bold text-orange-600 mb-2">3-7 DAYS</div>
+                                <p class="text-sm text-gray-600">TLS configuration update</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                <div class="text-2xl font-bold text-yellow-600 mb-2">14 DAYS</div>
+                                <p class="text-sm text-gray-600">XSS mitigation implementation</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/3 md:pl-8 mt-8 md:mt-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-user-shield text-4xl text-indigo-600 mb-4"></i>
+                                <h4 class="font-bold text-gray-800">Need Immediate Assistance?</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 text-center mb-4">
+                                Our quantum security team is ready to assist with remediation.
+                            </p>
+                            <a href="#contact" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg font-medium hover:bg-indigo-700 transition duration-300">
+                                Contact Security Team
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CEO Profile Section -->
+    <section id="profile" class="bg-white">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair font-bold text-gray-800 mb-6">
+                    About the CEO & Quantum Security Expert
+                </h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Leading the world's first quantum-powered cybersecurity initiative
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-12 items-center">
+                <!-- Profile Image with Animation -->
+                <div class="flex justify-center">
+                    <div class="profile-img-container w-64 h-64">
+                        <img 
+                            src="https://i.postimg.cc/BLVGpctJ/hussain-billah.jpg" 
+                            alt="Husain Billah - CEO, Sonicium Quantum Lab"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80';"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Profile Details -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-3xl font-playfair font-bold text-gray-800 mb-4">
+                        Husain Billah
+                    </h3>
+                    <p class="text-xl text-indigo-600 font-medium mb-6">
+                        CEO & Quantum Security Lead, Sonicium Quantum Lab
+                    </p>
+                    
+                    <div class="mb-8">
+                        <p class="text-gray-700 mb-6">
+                            As the founder and CEO of Sonicium Quantum Lab, Husain Billah leads a pioneering initiative in quantum-powered cybersecurity. With a background in quantum computing applications and cybersecurity, he has spearheaded the development of the world's first real quantum hardware security verification platform.
+                        </p>
+                        
+                        <p class="text-gray-700">
+                            Under his leadership, Sonicium Quantum Lab has achieved the groundbreaking milestone of verifying critical vulnerabilities using actual quantum hardware—a world-first accomplishment that sets new standards for financial institution security worldwide.
+                        </p>
+                    </div>
+                    
+                    <!-- Skills/Expertise -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-bold text-gray-700 mb-4">Expertise & Specializations:</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-medium">Quantum Computing</span>
+                            <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Cybersecurity</span>
+                            <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">Financial Security</span>
+                            <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium">Quantum Cryptography</span>
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Vulnerability Research</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Portfolio Link -->
+                    <div class="portfolio-card bg-gradient-to-br from-gray-50 to-indigo-50 p-8 border border-gray-200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-briefcase text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">View Full Portfolio</h4>
+                                <p class="text-gray-600">Explore more projects and achievements</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-700 mb-6">
+                            Discover Husain Billah's complete portfolio showcasing quantum computing projects, cybersecurity research, and innovative technology solutions.
+                        </p>
+                        
+                        <a href="https://hussainbillah.github.io/Portfolio-by-Hussain-Billah/" 
+                           target="_blank" 
+                           class="inline-flex items-center bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition duration-300">
+                            <i class="fas fa-external-link-alt mr-3"></i>
+                            Visit Portfolio Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Contact / Call to Action Section -->
+    <section id="contact" class="bg-gradient-to-b from-indigo-50 to-white">
+        <div class="container max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair font-bold text-indigo-900 mb-6">
+                    Immediate Action Required: Access the Full Quantum Report
+                </h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Due to the highly sensitive nature of the quantum-verified findings, we follow a strict, confidential verification protocol before providing the complete technical report.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Protocol Steps -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-indigo-100">
+                        <h3 class="text-2xl font-playfair font-bold mb-8 text-indigo-800 flex items-center">
+                            <i class="fas fa-user-secret text-indigo-600 mr-4"></i>
+                            Report Access Protocol for Bangladesh Bank Officials
+                        </h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mr-6">
+                                    <span class="text-indigo-700 font-bold text-xl">1</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800 mb-2">Initiate Contact</h4>
+                                    <p class="text-gray-700">
+                                        Send an official email from your Bangladesh Bank domain to <a href="mailto:ceo@sonicium.ltd" class="text-indigo-600 hover:underline font-semibold">ceo@sonicium.ltd</a> with the subject "Bangladesh Bank Security Report Access Request".
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mr-6">
+                                    <span class="text-indigo-700 font-bold text-xl">2</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800 mb-2">Provide Verification</h4>
+                                    <p class="text-gray-700">
+                                        In your reply, include an <strong>official, verifiable phone number</strong> for contact along with your full name, position, and employee ID for verification.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mr-6">
+                                    <span class="text-indigo-700 font-bold text-xl">3</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800 mb-2">Security Verification Call</h4>
+                                    <p class="text-gray-700">
+                                        Sonicium Quantum Lab's CEO, Husain Billah, or an authorized representative, will call the provided number to confirm identity and authority.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mr-6">
+                                    <span class="text-indigo-700 font-bold text-xl">4</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800 mb-2">Secure Report Handover</h4>
+                                    <p class="text-gray-700">
+                                        Upon successful verification, the complete quantum-verified report will be securely transferred via encrypted channels with detailed remediation steps.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <div class="bg-gradient-to-b from-indigo-600 to-indigo-800 text-white p-8 rounded-2xl shadow-xl sticky top-24">
+                        <h3 class="text-2xl font-playfair font-bold mb-8">
+                            Contact Information
+                        </h3>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-user-tie text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-xl">Husain Billah</h4>
+                                        <p class="text-indigo-200">CEO, Sonicium Quantum Lab</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold mb-3 flex items-center">
+                                    <i class="fas fa-envelope mr-3"></i>Email Address
+                                </h5>
+                                <a href="mailto:ceo@sonicium.ltd" class="text-white hover:text-indigo-200 transition duration-300 block mb-6">
+                                    ceo@sonicium.ltd
+                                </a>
+                                
+                                <h5 class="font-bold mb-3 flex items-center">
+                                    <i class="fas fa-phone-alt mr-3"></i>Phone Number
+                                </h5>
+                                <a href="tel:+8801919391942" class="text-white hover:text-indigo-200 transition duration-300 block">
+                                    +8801919391942
+                                </a>
+                                <p class="text-sm text-indigo-200 mt-1">(Official Coordination Line)</p>
+                            </div>
+                            
+                            <div class="pt-6 border-t border-white/20">
+                                <h5 class="font-bold mb-4">Response Time</h5>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-2xl mr-4"></i>
+                                    <div>
+                                        <p class="font-bold">Within 24 Hours</p>
+                                        <p class="text-sm text-indigo-200">For urgent security matters</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-6">
+                                <a href="mailto:ceo@sonicium.ltd?subject=Bangladesh%20Bank%20Security%20Report%20Access%20Request&body=Dear%20Mr.%20Billah,%0A%0AI%20am%20writing%20to%20request%20access%20to%20the%20quantum-verified%20security%20report%20for%20Bangladesh%20Bank.%0A%0AName:%0APosition:%0AEmployee%20ID:%0AVerification%20Phone%20Number:%0A%0AThank%20you." 
+                                   class="block w-full bg-white text-indigo-700 text-center py-4 rounded-xl font-bold hover:bg-gray-100 transition duration-300">
+                                    <i class="fas fa-paper-plane mr-2"></i>Send Access Request Email
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Disclaimer -->
+            <div class="mt-12 bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-6">
+                        <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">Security & Confidentiality Notice</h4>
+                        <p class="text-gray-700 mb-4">
+                            This quantum-verified security report contains highly sensitive information about critical vulnerabilities in Bangladesh Bank's infrastructure. The report is classified as <strong>CONFIDENTIAL</strong> and is intended exclusively for authorized Bangladesh Bank security personnel and officials.
+                        </p>
+                        <p class="text-gray-700">
+                            Unauthorized distribution, sharing, or publication of this report or any of its contents is strictly prohibited and may violate cybersecurity laws and regulations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#hero" class="text-2xl font-playfair font-bold text-white flex items-center mb-6">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-atom text-white text-xl"></i>
+                        </div>
+                        Sonicium Quantum Lab
+                    </a>
+                    <p class="text-gray-400 text-sm">
+                        Pioneering quantum-powered cybersecurity solutions for financial institutions and national security.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#breakthrough" class="text-gray-400 hover:text-white transition duration-300">Quantum Breakthrough</a></li>
+                        <li><a href="#findings" class="text-gray-400 hover:text-white transition duration-300">Critical Findings</a></li>
+                        <li><a href="#profile" class="text-gray-400 hover:text-white transition duration-300">About CEO</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Access Report</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li class="text-gray-400">Quantum Security Audits</li>
+                        <li class="text-gray-400">Vulnerability Verification</li>
+                        <li class="text-gray-400">Financial Institution Security</li>
+                        <li class="text-gray-400">Post-Quantum Cryptography</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Connect</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://hussainbillah.github.io/Portfolio-by-Hussain-Billah/" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition duration-300">
+                            <i class="fas fa-briefcase"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Email: <a href="mailto:ceo@sonicium.ltd" class="text-indigo-300 hover:underline">ceo@sonicium.ltd</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400 text-sm mb-2">
+                    &copy; 2025 Sonicium Quantum Lab. All Rights Reserved. Setting the standard for Post-Quantum Security.
+                </p>
+                <p class="text-xs text-gray-500">
+                    Disclaimer: This report is confidential and intended solely for the security team of Bangladesh Bank. All findings are quantum-verified and require immediate attention.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-indigo-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-700 transition duration-300 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fas fa-bars"></i>' 
+                : '<i class="fas fa-times"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Initially hide back to top button
+        backToTopButton.classList.add('hidden');
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation to vulnerability cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe vulnerability cards
+        document.querySelectorAll('.vulnerability-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
